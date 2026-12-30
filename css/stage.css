@@ -1,0 +1,108 @@
+/* SVG 舞台里的图形。状态统一用荧光笔颜色：
+ * cur 正在处理  cmp 正在比较  ok 确定/命中  vis 访问过  p/o 辅助  dim 已排除 */
+.stage-svg { display: block; width: 100%; user-select: none; -webkit-user-select: none; }
+.stage-svg text { font-family: var(--mono); fill: var(--ink); }
+.cell .bd, .bar .bd { fill: var(--tile); stroke: var(--ink); stroke-width: 2; transition: fill .28s, stroke .28s; }
+.cell .sh, .bar .sh { fill: var(--shade); transition: opacity .28s; }
+.cell .tx { font-weight: 600; transition: fill .28s; }
+.cell .sub, .cell .tag { font-size: 12px; fill: var(--ink-3); }
+.cell .tag { fill: var(--blue); font-weight: 600; }
+.bar .tx { font-weight: 600; fill: var(--ink-2); }
+.bar .bd { fill: var(--hb); }
+
+.cur .bd { fill: var(--hr); } .cmp .bd { fill: var(--hy); } .ok .bd { fill: var(--hg); } .vis .bd { fill: var(--hb); } .p .bd { fill: var(--hp); } .o .bd { fill: var(--ho); }
+.cell.cur .tx, .cell.cmp .tx, .cell.ok .tx, .cell.vis .tx, .cell.p .tx, .cell.o .tx { fill: var(--on-hl); }
+.cell.dim > g, .bar.dim > g { opacity: .3; } .cell.dim > .sh, .bar.dim > .sh { opacity: 0; }
+.cell.hot .bd { stroke: var(--red); stroke-width: 3.5; }
+.cell.bad .bd { stroke: var(--red); stroke-dasharray: 5 4; } .cell.bad .tx { fill: var(--red); text-decoration: line-through; }
+.cell.empty .bd { fill: transparent; stroke: var(--ink-3); stroke-width: 1.5; stroke-dasharray: 4 4; } .cell.empty .sh { opacity: 0; }
+.cell.empty.cur .bd, .cell.empty.cmp .bd, .cell.empty.ok .bd { fill-opacity: .45; stroke: var(--ink); }
+.cell.empty.cur .bd { fill: var(--hr); } .cell.empty.cmp .bd { fill: var(--hy); } .cell.empty.ok .bd { fill: var(--hg); }
+.cell.ghost .bd { fill: var(--paper-2); stroke-dasharray: 5 4; stroke-width: 1.8; } .cell.ghost .sh { opacity: 0; } .cell.ghost .tx { fill: var(--ink-3); }
+.cell.ghost.cur .bd { fill: var(--hr); }
+.cell.bare .bd, .cell.bare .sh { opacity: 0; }
+.cell.soft .bd { fill: var(--paper-2); }
+.cell.mk .bd { fill: var(--paper-2); } .cell.mk.cur .bd { fill: var(--hr); } .cell.mk.cmp .bd { fill: var(--hy); } .cell.mk.ok .bd { fill: var(--hg); } .cell.mk.vis .bd { fill: var(--hb); }
+.cell.nilbox .bd { stroke-width: 1.2; stroke: var(--ink-3); fill: transparent; } .cell.nilbox .sh { opacity: 0; } .cell.nilbox .tx { fill: var(--ink-3); } .cell.nilbox.cur .bd { fill: var(--hr); } .cell.nilbox.cur .tx { fill: var(--on-hl); }
+.cell.zero .tx { fill: var(--ink-3); font-weight: 400; } .cell.zero .bd { stroke: var(--ink-3); stroke-width: 1.2; } .cell.zero .sh { opacity: 0; }
+.cell.one .bd { fill: var(--hb); } .cell.one .tx { fill: var(--on-hl); } .cell.one.cur .bd, .cell.zero.cur .bd { fill: var(--hr); } .cell.one.ok .bd { fill: var(--hg); } .cell.one.cmp .bd, .cell.zero.cmp .bd { fill: var(--hy); }
+.cell.zero.cur .tx, .cell.zero.cmp .tx, .cell.zero.ok .tx { fill: var(--on-hl); font-weight: 600; }
+.cell.gold .bd { fill: #ffd24a; } .cell.gold .tx { fill: var(--on-hl); }
+.cell.token .bd { fill: var(--red); stroke: var(--paper); }
+/* 红黑树 */
+.cell.rbr .bd { fill: #ee5a4b; } .cell.rbb .bd { fill: #26332d; stroke: var(--ink); } .cell.rbr .tx, .cell.rbb .tx { fill: #fff; }
+.cell.rbr.hot .bd, .cell.rbb.hot .bd { stroke: var(--hy); stroke-width: 5; }
+/* 网格地形 */
+.cell.land .bd { fill: #cfe8a6; } .cell.sea .bd { fill: #69b1f2; stroke: #3c86c9; stroke-width: 1.4; } .cell.sunk .bd { fill: #a9d3f7; stroke: #3c86c9; stroke-width: 1.4; } .cell.sea .sh, .cell.sunk .sh { opacity: 0; }
+.cell.land.cur .bd { fill: var(--hr); } .cell.wall .bd { fill: var(--ink-2); }
+.cell.dark .bd { fill: #cbd8cf; } .cell.sq .sh { opacity: 0; } .cell.sq .bd { stroke-width: 1.2; }
+.cell.dark.cur .bd { fill: var(--hr); } .cell.dark.bad .bd, .cell.sq.atk .bd { fill: #ffd5cf; }
+:root[data-theme="dark"] .cell.dark .bd { fill: #2c463c; } :root[data-theme="dark"] .cell.sq.atk .bd { fill: #5c332e; } :root[data-theme="dark"] .cell.dark.cur .bd { fill: var(--hr); }
+.cell.c0 .bd { fill: #ff8577; } .cell.c1 .bd { fill: #fdfdfd; } .cell.c2 .bd { fill: #79b4ff; } .cell.c0 .tx, .cell.c1 .tx, .cell.c2 .tx { fill: #15211b; }
+.cell.disk0 .bd { fill: #ff9a8c; } .cell.disk1 .bd { fill: #ffc285; } .cell.disk2 .bd { fill: #ffe250; } .cell.disk3 .bd { fill: #8bdf9f; } .cell.disk4 .bd { fill: #a3cfff; } .cell.disk5 .bd { fill: #d2bbff; }
+.cell[class*="disk"] .tx { fill: #15211b; }
+
+/* 柱子 */
+.bar.cur .bd { fill: var(--hr); } .bar.cmp .bd { fill: var(--hy); } .bar.ok .bd { fill: var(--hg); } .bar.p .bd { fill: var(--hp); } .bar.o .bd { fill: var(--ho); } .bar.wall .bd { fill: #b9a58c; } .bar.plain .bd { fill: var(--tile); }
+.bar.wall.cur .bd { fill: var(--hr); } .bar.wall.cmp .bd { fill: var(--hy); } .bar.wall.ok .bd { fill: var(--hg); } .bar.wall.p .bd { fill: var(--hp); }
+.bar.cur .tx, .bar.cmp .tx, .bar.ok .tx { fill: var(--ink); }
+
+/* 连线 */
+.link .ln { fill: none; stroke: var(--ink-2); stroke-width: 2.2; stroke-linecap: round; transition: stroke .25s, stroke-width .25s; }
+.link .hd { fill: var(--ink-2); transition: fill .25s; }
+.link .lb rect { fill: var(--paper); } .link .lb text { font-size: 13px; font-weight: 600; fill: var(--ink-2); }
+.link.cur .ln { stroke: var(--red); stroke-width: 3.6; } .link.cur .hd { fill: var(--red); } .link.cur .lb text { fill: var(--red); }
+.link.ok .ln { stroke: var(--green); stroke-width: 3.6; } .link.ok .hd { fill: var(--green); } .link.ok .lb text { fill: var(--green); }
+.link.vis .ln { stroke: var(--blue); stroke-width: 3; } .link.vis .hd { fill: var(--blue); }
+.link.p .ln { stroke: var(--purple); stroke-width: 3; } .link.p .hd { fill: var(--purple); }
+.link.cmp .ln { stroke: var(--amber); stroke-width: 3.2; } .link.cmp .hd { fill: var(--amber); }
+.link.dim .ln, .link.dim .hd, .link.dim .lb { opacity: .22; }
+.link.faint .ln { stroke: var(--ink-3); stroke-width: 1.3; stroke-dasharray: 3 4; }
+.link.cut .ln { stroke: var(--red); stroke-dasharray: 3 6; opacity: .7; } .link.cut .hd { fill: var(--red); opacity: .5; }
+.link.flow.cur .ln, .link.flow.ok .ln, .link.run .ln { stroke-dasharray: 8 6; animation: flow .7s linear infinite; }
+@keyframes flow { to { stroke-dashoffset: -14; } }
+.link.nul .ln { stroke-width: 1.8; stroke: var(--ink-3); } .link.nul .hd { fill: var(--ink-3); } .link.nul.cur .ln { stroke: var(--red); } .link.nul.cur .hd { fill: var(--red); }
+.link.base .ln { stroke: var(--ink); stroke-width: 2; } .link.base .hd { fill: var(--ink); }
+.link.guide .ln { stroke: var(--red); stroke-width: 2; stroke-dasharray: 7 5; } .link.guide .lb text { fill: var(--red); }
+.link.arr .ln { stroke: var(--purple); stroke-width: 2.6; } .link.arr .hd { fill: var(--purple); } .link.arr.ok .ln { stroke: var(--green); } .link.arr.ok .hd { fill: var(--green); } .link.arr.cur .ln { stroke: var(--red); } .link.arr.cur .hd { fill: var(--red); }
+.link.trail .ln { stroke: var(--red); stroke-width: 7; opacity: .42; }
+.link.suffix .ln { stroke: var(--purple); stroke-width: 1.7; stroke-dasharray: 4 4; } .link.suffix .hd { fill: var(--purple); }
+
+/* 文字、指针、窗口 */
+.text .tx { font-weight: 500; }
+.text.idx .tx { fill: var(--ink-3); } .text.label .tx { fill: var(--ink-2); font-weight: 600; } .text.subt .tx { fill: var(--ink-2); }
+.text.head .tx { fill: var(--ink-2); font-weight: 600; } .text.head.cur .tx { fill: var(--red); font-weight: 700; } .text.head.cmp .tx { fill: var(--amber); } .text.head.ok .tx { fill: var(--green); }
+.text.badge .tx { fill: var(--blue); font-weight: 700; } .text.badge.cur .tx { fill: var(--red); } .text.badge.ok .tx { fill: var(--green); }
+.text.nil .tx { fill: var(--ink-3); }
+.text.say .tx { font-family: var(--kai); fill: var(--ink); } .text.big .tx { font-weight: 700; } .text.red .tx, .text.say.red .tx { fill: var(--red); } .text.grn .tx { fill: var(--green); } .text.blu .tx { fill: var(--blue); } .text.onhl .tx { fill: var(--on-hl); }
+.text.rowptr .tx { fill: var(--red); font-weight: 700; }
+.ptr .hd { fill: var(--red); } .ptr .tx { fill: var(--red); font-size: 15px; font-weight: 700; }
+.ptr.b .hd, .ptr.b .tx { fill: var(--blue); } .ptr.g .hd, .ptr.g .tx { fill: var(--green); } .ptr.p .hd, .ptr.p .tx { fill: var(--purple); } .ptr.k .hd, .ptr.k .tx { fill: var(--ink); } .ptr.a .hd, .ptr.a .tx { fill: var(--amber); }
+.box .bd { fill: none; stroke: var(--ink-3); stroke-width: 1.6; }
+.box .tx { font-size: 14px; font-weight: 600; fill: var(--ink-2); }
+.box.win .bd { fill: color-mix(in srgb, var(--hy) 34%, transparent); stroke: var(--amber); stroke-width: 2; stroke-dasharray: 7 5; }
+.box.win .tx { fill: var(--amber); }
+.box.win.b .bd { fill: color-mix(in srgb, var(--hb) 34%, transparent); stroke: var(--blue); } .box.win.b .tx { fill: var(--blue); }
+.box.win.g .bd { fill: color-mix(in srgb, var(--hg) 34%, transparent); stroke: var(--green); } .box.win.g .tx { fill: var(--green); }
+.box.win.r .bd { fill: color-mix(in srgb, var(--hr) 26%, transparent); stroke: var(--red); } .box.win.r .tx { fill: var(--red); }
+.box.win.p .bd { fill: color-mix(in srgb, var(--hp) 34%, transparent); stroke: var(--purple); } .box.win.p .tx { fill: var(--purple); }
+.box.win.line .bd { fill: none; }
+.box.card .bd { fill: var(--paper-2); stroke: var(--rule); } .box.card.cur .bd { stroke: var(--red); stroke-width: 2.4; }
+
+/* 装饰路径 */
+.path .p { fill: none; stroke: var(--ink); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.path.tube .p { stroke-width: 3; }
+.path.water .p { fill: #5fb0f7; fill-opacity: .72; stroke: #2f7fc6; stroke-width: 1.5; }
+.path.area .p { fill: var(--hy); fill-opacity: .5; stroke: var(--amber); stroke-width: 1.6; stroke-dasharray: 6 4; } .path.area.ok .p { fill: var(--hg); stroke: var(--green); }
+.path.hill .p { fill: var(--hg); fill-opacity: .35; stroke: none; }
+.path.line .p { stroke: var(--blue); stroke-width: 2.6; } .path.line.cur .p { stroke: var(--red); }
+.path.dash .p { stroke-dasharray: 5 5; stroke: var(--ink-3); }
+.path.wood .p { fill: #d9a066; } .path.pad .p { fill: #7fc98a; } .path.stair .p { fill: #e3d4bd; }
+
+/* 图标 */
+.ic .k { stroke: var(--ink); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.ic .k:not([fill]) { fill: none; }
+.ic .w { fill: none; stroke: #fff; stroke-opacity: .75; stroke-width: 2.6; stroke-linecap: round; }
+.ic .g { fill: none; stroke: #7f9b3a; stroke-width: 1.8; stroke-linecap: round; }
+.icon.dim .ic, .cell.dim .ic { opacity: .35; }
+.fx .hl-y { fill: var(--hy); } .fx .hl-g { fill: var(--hg); } .fx .hl-b { fill: var(--hb); } .fx .hl-r { fill: var(--hr); } .fx .hl-p { fill: var(--hp); }

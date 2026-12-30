@@ -1,0 +1,13 @@
+{
+  "name": "algo-flipbook",
+  "version": "1.0.0",
+  "private": true,
+  "description": "算法手翻书：数据结构、算法和力扣经典题的逐页动画，附 Java 代码",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "check": "node scripts/check.mjs --overlap",
+    "sync": "node scripts/check.mjs --pages && node scripts/sync.mjs && node scripts/build-java.mjs",
+    "test": "node scripts/sync.mjs --check && node scripts/build-java.mjs --check && bash scripts/test-java.sh",
+    "shots": "node scripts/shots.mjs"
+  }
+}

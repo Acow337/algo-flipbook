@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>算法手翻书</title>
+<meta name="description" content="用能一页页前翻、倒翻的动画讲数据结构、算法和力扣经典题，每一页都标出正在执行的 Java 代码，适合复习。">
+<meta name="theme-color" content="#153c31">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23153c31'/%3E%3Cpath d='M7 8h15v17H7z' fill='%23b9d0c5'/%3E%3Cpath d='M10 6h15v17H10z' fill='%23fff'/%3E%3Cpath d='M14 19v-4M17.500 19v-9M21 19v-6' stroke='%23d42f22' stroke-width='2.500'/%3E%3C/svg%3E">
+<script>
+/* 先定主题，避免闪一下 */
+(function(){var t=null;try{t=JSON.parse(localStorage.getItem('af.theme'))}catch(e){}
+if(!t)t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t})();
+</script>
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/stage.css">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="top">
+  <button class="tbtn" id="menuBtn" type="button" aria-label="打开目录" aria-expanded="false" aria-controls="side"></button>
+  <a class="brand" href="#/" aria-label="算法手翻书，回到首页">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 8h16v18H5z" fill="#86a99a"/><path d="M8 6.500h16v18H8z" fill="#b9d0c5"/><path d="M11 5h16v18H11z" fill="#fff"/><path d="M15 19v-4M19 19V9.500M23 19v-6.500" stroke="#d42f22" stroke-width="2.600"/></svg>
+    <span>算法手翻书</span>
+  </a>
+  <nav class="topnav" aria-label="主导航">
+    <a href="#/lc" data-nav="lc">力扣题单</a>
+    <a href="#/race" data-nav="race">排序赛跑</a>
+    <a href="#/cards" data-nav="cards">记忆卡片</a>
+    <a href="#/sheet" data-nav="sheet">速查表</a>
+  </nav>
+  <button class="tbtn find" id="findBtn" type="button" aria-label="搜索"><span>搜索</span><kbd>/</kbd></button>
+  <button class="tbtn" id="themeBtn" type="button" aria-label="切换白纸或黑板"></button>
+</header>
+<div class="shell">
+  <nav class="side" id="side" aria-label="目录"></nav>
+  <main id="main" tabindex="-1"><noscript><p style="padding:40px">这个网站靠 JavaScript 播放动画，请先打开浏览器的 JavaScript。</p></noscript></main>
+</div>
+<dialog id="finder" aria-label="搜索"><input id="finderInput" type="text" placeholder="题号、名字或标签，例如 42、接雨水、单调栈" autocomplete="off" spellcheck="false" aria-label="搜索内容"><ul id="finderList"></ul></dialog>
+
+<!-- 引擎 -->
+<script defer src="js/core/ns.js"></script>
+<script defer src="js/core/recorder.js"></script>
+<script defer src="js/core/icons.js"></script>
+<script defer src="js/core/java.js"></script>
+<script defer src="js/core/sound.js"></script>
+<script defer src="js/core/stage.js"></script>
+<script defer src="js/core/player.js"></script>
+<script defer src="js/views/linear.js"></script>
+<script defer src="js/views/graphic.js"></script>
+<script defer src="js/views/special.js"></script>
+<!-- 内容 -->
+<!-- content:start -->
+<script defer src="js/content/01-linear.js"></script>
+<script defer src="js/content/02-tree.js"></script>
+<script defer src="js/content/03-adv.js"></script>
+<script defer src="js/content/20-sort.js"></script>
+<script defer src="js/content/21-search.js"></script>
+<script defer src="js/content/22-graph.js"></script>
+<script defer src="js/content/23-idea.js"></script>
+<script defer src="js/content/30-lc-hash.js"></script>
+<script defer src="js/content/31-lc-two.js"></script>
+<script defer src="js/content/32-lc-win.js"></script>
+<script defer src="js/content/33-lc-arr.js"></script>
+<script defer src="js/content/34-lc-mat.js"></script>
+<script defer src="js/content/35-lc-list.js"></script>
+<script defer src="js/content/36-lc-tree.js"></script>
+<script defer src="js/content/37-lc-graph.js"></script>
+<script defer src="js/content/38-lc-back.js"></script>
+<script defer src="js/content/39-lc-bin.js"></script>
+<script defer src="js/content/40-lc-stack.js"></script>
+<script defer src="js/content/41-lc-heap.js"></script>
+<script defer src="js/content/42-lc-greedy.js"></script>
+<script defer src="js/content/43-lc-dp.js"></script>
+<script defer src="js/content/44-lc-trick.js"></script>
+<script defer src="js/content/90-sheet.js"></script>
+<script defer src="js/content/99-pages.js"></script>
+<!-- content:end -->
+<!-- 页面 -->
+<script defer src="js/pages/entry.js"></script>
+<script defer src="js/pages/home.js"></script>
+<script defer src="js/pages/cards.js"></script>
+<script defer src="js/pages/sheet.js"></script>
+<script defer src="js/pages/race.js"></script>
+<script defer src="js/app.js"></script>
+</body>
+</html>

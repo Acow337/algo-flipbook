@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>联系表（开发用）</title>
+<link rel="stylesheet" href="../css/base.css"><link rel="stylesheet" href="../css/stage.css"><link rel="stylesheet" href="../css/app.css">
+<style>body{padding:10px;background:#dfe6e1}#g{display:grid;gap:8px}.f{background:var(--paper);border-radius:6px;overflow:hidden}.f p{font:15px/1.4 var(--kai);padding:5px 9px;min-height:30px;border-top:1px solid var(--rule)}.f small{font:11px var(--mono);color:var(--ink-3);padding:3px 8px;display:block}.f .stage{min-height:0}</style></head>
+<body><div id="g"></div>
+<!-- 用法：scripts/contact.html?ids=heapsort,radix&n=3&w=440&at=5,20  一次看多段动画的若干页，方便检查画面 -->
+<script>
+(async()=>{
+  const q=new URLSearchParams(location.search),html=await (await fetch('../index.html',{cache:'no-store'})).text();
+  document.documentElement.dataset.theme=q.get('t')||'light';
+  const list=[...html.matchAll(/src="(js\/(?:core|views|content)\/[^"]+)"/g)].map(m=>m[1]);
+  for(const s of list)await new Promise(r=>{const e=document.createElement('script');e.src='../'+s+'?'+Date.now();e.onload=r;e.onerror=r;document.head.append(e)});
+  const W=+q.get('w')||440,n=+q.get('n')||3,cols=+q.get('c')||n,ids=q.get('ids')?q.get('ids').split(','):AF.entries.map(e=>e.id),at=q.get('at')?q.get('at').split(',').map(Number):null;
+  g.style.gridTemplateColumns=`repeat(${cols},${W}px)`;
+  for(const raw of ids){const [id,k]=raw.split(':'),e=AF.byId[id];if(!e)continue;
+    e.demos.forEach((d,j)=>{if(k&&j!==k-1)return;let rec;try{rec=AF.record(d,AF.defaults(d))}catch(x){console.error(id,x);return}
+      const F=rec.frames.length,pick=at||Array.from({length:n},(_,i)=>Math.round((F-1)*(n===1?.5:(i+.55)/(n))));
+      pick.forEach(i=>{i=Math.min(F-1,i);const b=document.createElement('div');b.className='f';b.innerHTML=`<small>${id}:${j+1} ${d.name||''} · ${i+1}/${F} · ${Math.round(rec.w)}×${Math.round(rec.h)}</small><div class="stage"></div><p>${AF.U.inline(rec.frames[i].msg)}</p>`;g.append(b);
+        const st=new AF.Stage(b.children[1],{});st.fit(rec.w,rec.h,W,{minH:120,maxH:+q.get('h')||330});st.show(rec.frames[i],0)})})}
+  document.title='ready '+g.children.length;
+})();
+</script></body></html>
