@@ -2,6 +2,8 @@
 
 把数据结构、算法和力扣经典题画成一页一页的动画。每一步是一页，可以往前翻，看不懂就往回翻；翻到哪一页，右边就标出正在执行的那几行 Java 代码。
 
+**在线打开：<https://acow337.github.io/algo-flipbook/>**
+
 ![接雨水：双指针从两端往中间走，一格一格算出能存多少水](docs/trap.gif)
 
 <!-- count:start -->
@@ -10,7 +12,7 @@
 
 ## 打开
 
-不用安装任何东西，下载后双击 `index.html`，断网也能用。
+手机和电脑都可以[在线打开](https://acow337.github.io/algo-flipbook/)。想断网用，就下载下来双击 `index.html`，不用安装任何东西。
 
 ```bash
 git clone https://github.com/Acow337/algo-flipbook.git
